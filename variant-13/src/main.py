@@ -80,9 +80,8 @@ class BuildTree(Transformer):
         return list(declarations)
 
 
-# --- Вспомогательные функции для снижения сложности ---
-
 def _eval_variable(name, constants):
+    """Evaluate a variable reference from declared constants."""
     if name not in constants:
         raise EvaluationError(f"Неизвестная константа: {name}")
     value = constants[name]
@@ -92,12 +91,14 @@ def _eval_variable(name, constants):
 
 
 def _eval_concat(left, right):
+    """Concatenate two arrays."""
     if not isinstance(left, list) or not isinstance(right, list):
         raise EvaluationError("concat() принимает два массива")
     return left + right
 
 
 def _eval_arithmetic(op, left, right):
+    """Perform basic arithmetic operations on numbers."""
     if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
         raise EvaluationError("Арифметические операции требуют числа")
     if op == "+":
