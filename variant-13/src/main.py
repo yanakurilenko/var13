@@ -99,7 +99,9 @@ def _eval_concat(left, right):
 
 def _eval_arithmetic(op, left, right):
     """Perform basic arithmetic operations on numbers."""
-    if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+    if not isinstance(left, (int, float)) or not isinstance(
+        right, (int, float)
+    ):
         raise EvaluationError("Арифметические операции требуют числа")
     if op == "+":
         return left + right
